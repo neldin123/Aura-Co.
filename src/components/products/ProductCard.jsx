@@ -7,6 +7,7 @@ const ProductCard = ({ name, price, image_url, category,  }) => {
           className={`w-full h-full bg-cover bg-center group-hover:scale-105 transition-all duration-300`}
         ></div>
       </div>
+      
       <h3 className="font-semibold text-[18px] leading-6 mt-4">{name}</h3>
       <p className="text-[14px] text-[#464555] capitalize dark:text-[#c7c4d7] mb-4">
         {category}

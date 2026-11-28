@@ -1,4 +1,5 @@
-import ProductCard from "../Products/ProductCard";
+import ProductCard from "../products/ProductCard";
+
 
 const Products = [
   {
@@ -6,32 +7,32 @@ const Products = [
     name: "T-shirt",
     price: 150,
     image_url: "/Photos/T-shirt.webp",
-    categorie: "apparel",
-    latest: false,
+    category: "apparel",
+    rating: 4,
   },
   {
     id: 2,
     name: "Luxury Watch",
     price: 300,
     image_url: "/Photos/luxury-watch.avif",
-    categorie: "accessories",
-    latest: true,
+    category: "accessories",
+    rating: 5,
   },
   {
     id: 3,
     name: "Nike Air Jordan",
     price: 50,
     image_url: "/Photos/nike-air-jordan.jfif",
-    categorie: "footwear",
-    latest: true,
+    category: "footwear",
+    rating: 3,
   },
   {
     id: 4,
     name: "Sovag Perfume",
     price: 200,
     image_url: "/Photos/perfume.jfif",
-    categorie: "perfumes",
-    latest: false,
+    category: "perfumes",
+    rating: 5,
   },
 ];
 
@@ -58,8 +59,8 @@ const Latest = () => {
                 name={p.name}
                 image_url={p.image_url}
                 price={p.price}
-                categorie={p.categorie}
-                latest={p.latest}
+                category={p.category}
+                rating={p.rating}
               />
             );
           })}

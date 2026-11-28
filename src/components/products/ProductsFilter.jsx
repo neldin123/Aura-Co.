@@ -1,9 +1,16 @@
-
-
 const ProductsFilter = () => {
   return (
-    <div></div>
-  )
-}
+    <div className="">
+      <div>
+        <div>
+          <select name="categories" id=""></select>
+          <select name="" id=""></select>
+          <select name="" id=""></select>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  );
+};
 
-export default ProductsFilter
+export default ProductsFilter;
