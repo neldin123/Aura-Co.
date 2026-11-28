@@ -1,4 +1,4 @@
-const ProductCard = ({ name, price, image_url, category,  }) => {
+const ProductCard = ({ name, price, image_url, category, rating }) => {
   return (
     <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl flex flex-col justify-center group transition-all duration-300">
       <div className="overflow-hidden relative m-auto rounded-xl w-full aspect-3/4 max-md:aspect-square">
@@ -7,7 +7,8 @@ const ProductCard = ({ name, price, image_url, category,  }) => {
           className={`w-full h-full bg-cover bg-center group-hover:scale-105 transition-all duration-300`}
         ></div>
       </div>
-      
+
+      <span>{ }</span>
       <h3 className="font-semibold text-[18px] leading-6 mt-4">{name}</h3>
       <p className="text-[14px] text-[#464555] capitalize dark:text-[#c7c4d7] mb-4">
         {category}
