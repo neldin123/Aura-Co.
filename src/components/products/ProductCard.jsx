@@ -1,4 +1,16 @@
+import { IoIosStar } from "react-icons/io";
+import { IoIosStarOutline } from "react-icons/io";
+
 const ProductCard = ({ name, price, image_url, category, rating }) => {
+  const showRating = () => {
+    const stars = Array.from({ length: rating }).map(() => (
+      <IoIosStar color="gold" />
+    ));
+    const emptyStars = Array.from({ length: 5 - rating }).map(() => (
+      <IoIosStarOutline color="gold" />
+    ));
+    return [...stars, ...emptyStars];
+  };
   return (
     <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl flex flex-col justify-center group transition-all duration-300">
       <div className="overflow-hidden relative m-auto rounded-xl w-full aspect-3/4 max-md:aspect-square">
@@ -8,7 +20,7 @@ const ProductCard = ({ name, price, image_url, category, rating }) => {
         ></div>
       </div>
 
-      <span>{ }</span>
+      <span>{showRating()}</span>
       <h3 className="font-semibold text-[18px] leading-6 mt-4">{name}</h3>
       <p className="text-[14px] text-[#464555] capitalize dark:text-[#c7c4d7] mb-4">
         {category}
