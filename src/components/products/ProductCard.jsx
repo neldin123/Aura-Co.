@@ -13,11 +13,11 @@ const ProductCard = ({ name, price, image_url, category, rating }) => {
     return [...stars, ...emptyStars];
   };
   return (
-    <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl flex flex-col justify-center group transition-all duration-300">
-      <div className="overflow-hidden relative m-auto rounded-xl w-full aspect-3/4 max-md:aspect-square">
+    <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl flex flex-col group transition-all duration-300">
+      <div className="relative overflow-hidden rounded-xl w-full aspect-3/4 max-md:aspect-square">
         <div
           style={{ backgroundImage: `url(${image_url})` }}
-          className={`w-full h-full bg-cover bg-center group-hover:scale-105 transition-all duration-300`}
+          className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-all duration-300"
         ></div>
       </div>
 
