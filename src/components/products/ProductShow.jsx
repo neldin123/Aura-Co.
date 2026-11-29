@@ -16,6 +16,7 @@ const ProductsShow = ({ isLoading, currentProducts }) => {
               category={product.category}
               image_url={product.image}
               price={product.price}
+              rating={product.rating}
             />
           ))}
     </div>

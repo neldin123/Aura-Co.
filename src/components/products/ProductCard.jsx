@@ -3,12 +3,13 @@ import { IoIosStarOutline } from "react-icons/io";
 
 const ProductCard = ({ name, price, image_url, category, rating }) => {
   const showRating = () => {
-    const stars = Array.from({ length: rating }).map(() => (
-      <IoIosStar color="gold" />
+    const stars = Array.from({ length: rating }).map((_, i) => (
+      <IoIosStar color="gold" key={i} />
     ));
-    const emptyStars = Array.from({ length: 5 - rating }).map(() => (
-      <IoIosStarOutline color="gold" />
+    const emptyStars = Array.from({ length: 5 - rating }).map((_, i) => (
+      <IoIosStarOutline color="gold" key={i} />
     ));
+    console.log(stars, emptyStars);
     return [...stars, ...emptyStars];
   };
   return (
@@ -20,8 +21,8 @@ const ProductCard = ({ name, price, image_url, category, rating }) => {
         ></div>
       </div>
 
-      <span>{showRating()}</span>
-      <h3 className="font-semibold text-[18px] leading-6 mt-4">{name}</h3>
+      <span className="flex items-center mt-4 gap-1">{showRating()}</span>
+      <h3 className="font-semibold text-[18px] leading-6 mt-1">{name}</h3>
       <p className="text-[14px] text-[#464555] capitalize dark:text-[#c7c4d7] mb-4">
         {category}
       </p>

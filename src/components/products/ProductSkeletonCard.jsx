@@ -9,6 +9,10 @@ const ProductCardSkeleton = () => {
       </div>
 
       <div className="mt-4">
+        <Skeleton width="50%" height={16} />
+      </div>
+
+      <div className="mt-1">
         <Skeleton width="80%" height={22} />
       </div>
 
