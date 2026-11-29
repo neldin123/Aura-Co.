@@ -30,7 +30,7 @@ const ProductCard = ({ name, price, image_url, category, rating }) => {
         <p className="text-indigo-700 dark:text-indigo-400 font-bold text-[20px]">
           ${price}.00
         </p>
-        <button className="px-4 py-2 bg-indigo-100 rounded-xl flex items-center gap-2 capitalize hover:text-white hover:bg-indigo-700 dark:text-slate-800 transition-all duration-300 cursor-pointer">
+        <button aria-label="add to cart" className="px-4 py-2 bg-indigo-100 rounded-xl flex items-center gap-2 capitalize hover:text-white hover:bg-indigo-700 dark:text-slate-800 transition-all duration-300 cursor-pointer">
           <span className="text-lg">+</span>
           add
         </button>

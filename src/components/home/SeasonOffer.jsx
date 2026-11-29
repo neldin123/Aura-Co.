@@ -17,7 +17,10 @@ const SeasonOffer = () => {
             </p>
           </div>
           <div>
-            <button className="capitalize py-4 px-6 bg-white rounded-xl text-slate-800 font-semibold max-md:mt-4 max-md:text-nowrap">
+            <button
+              aria-label="shop the collection"
+              className="capitalize py-4 px-6 bg-white rounded-xl text-slate-800 font-semibold max-md:mt-4 max-md:text-nowrap"
+            >
               shop the collection
             </button>
           </div>

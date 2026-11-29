@@ -74,7 +74,10 @@ const Footer = () => {
                 className="bg-white py-2 px-4 rounded-xl text-slate-500 dark:text-slate-50 dark:bg-slate-700 focus:outline-0"
                 placeholder="Enter Your Email"
               />
-              <button className="py-2 px-4 text-white bg-indigo-700 transition-all duration-300 hover:bg-indigo-600 rounded-xl cursor-pointer">
+              <button
+                aria-label="join"
+                className="py-2 px-4 text-white bg-indigo-700 transition-all duration-300 hover:bg-indigo-600 rounded-xl cursor-pointer"
+              >
                 Join
               </button>
             </div>

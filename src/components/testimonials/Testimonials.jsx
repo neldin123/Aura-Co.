@@ -96,6 +96,7 @@ const Testimonials = () => {
           </div>
           <div className="absolute xl:flex hidden top-[45%]  justify-between w-full left-0 pointer-events-none">
             <button
+              aria-label="next testimonial"
               onClick={() => setIndex((i) => Math.max(i - 1, 0))}
               disabled={index === 0}
               className="pointer-events-auto p-4 rounded-full absolute -left-14 bg-white dark:bg-slate-900 disabled:opacity-50 disabled:cursor-default cursor-pointer transition-all duration-300"
@@ -103,6 +104,7 @@ const Testimonials = () => {
               <FaArrowLeft />
             </button>
             <button
+              aria-label="previous testimonial"
               onClick={() => setIndex((i) => Math.min(i + 1, maxIndex))}
               disabled={index >= maxIndex}
               className="pointer-events-auto p-4 rounded-full absolute -right-14 bg-white dark:bg-slate-900 disabled:opacity-50 disabled:cursor-default cursor-pointer transition-all duration-300"
