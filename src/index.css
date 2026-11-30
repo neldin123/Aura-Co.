@@ -22,3 +22,12 @@ body {
 .animate-slide-down {
   animation: slideDown 0.5s ease-out;
 }
+
+@utility select-arrow {
+  appearance: none;
+  background-repeat: no-repeat;
+  background-image: url("/select-arrow.svg");
+  background-position: right 16px center;
+  padding-left: 1rem;
+  padding-right: 2.5rem;
+}
