@@ -14,6 +14,11 @@ const Products = () => {
       ? JSON.parse(localStorage.getItem("products"))
       : [];
   });
+  const [filter, setFilter] = useState(() => {
+    return localStorage.getItem("filter") !== null
+      ? JSON.parse(localStorage.getItem("filter"))
+      : { category: "all", price: "all", rating: "all", sort: "featured" };
+  });
   const numOfPages = Math.ceil(products.length / itemsPerPage);
   const start = (pageNumber - 1) * itemsPerPage + 1;
   const end = Math.min(itemsPerPage * pageNumber, products.length);

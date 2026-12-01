@@ -5,7 +5,7 @@ const ProductsFilter = () => {
         <div className="flex gap-3 items-center flex-wrap">
           <select
             name="categories"
-            className="bg-white dark:bg-slate-900 py-2 rounded-lg select-arrow"
+            className="bg-white dark:bg-slate-900 py-2 rounded-lg"
           >
             <option value="all">All</option>
             <option value="apparel">Apparel</option>
