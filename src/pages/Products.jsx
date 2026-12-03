@@ -2,9 +2,30 @@ import ProductsHeader from "../components/products/ProductsHeader";
 import ProductsFilter from "../components/products/ProductsFilter";
 import ProductsShow from "../components/products/ProductShow";
 import ProductsFooter from "../components/products/ProductsFooter";
-import { useEffect, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 
 const itemsPerPage = 12;
+const initialState = {
+  category: "all",
+  price: "all",
+  rating: "all",
+  sort: "featured",
+};
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "apparel":
+      return { ...initialState, category: action.payload };
+    case "accessories":
+      return { ...initialState, category: action.payload };
+    case "footwear":
+      return { ...initialState, category: action.payload };
+    case "perfumes":
+      return { ...initialState, category: action.payload };
+    case "under 500$":
+      return { ...initialState, price: action.payload };
+  }
+}
 
 const Products = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -14,18 +35,12 @@ const Products = () => {
       ? JSON.parse(localStorage.getItem("products"))
       : [];
   });
-  const initialState = {
-    category: "all",
-    price: "all",
-    rating: "all",
-    sort: "featured",
-  };
   // const [filter, setFilter] = useState(() => {
   //   return localStorage.getItem("filter") !== null
   //     ? JSON.parse(localStorage.getItem("filter"))
   //     : { category: "all", price: "all", rating: "all", sort: "featured" };
   // });
-  
+  const [state, dispatch] = useReducer(reducer, initialState);
   const numOfPages = Math.ceil(products.length / itemsPerPage);
   const start = (pageNumber - 1) * itemsPerPage + 1;
   const end = Math.min(itemsPerPage * pageNumber, products.length);
@@ -68,7 +83,7 @@ const Products = () => {
             total={products.length}
             isLoading={isLoading}
           />
-          <ProductsFilter />
+          <ProductsFilter dispatch={dispatch} />
           <ProductsShow
             isLoading={isLoading}
             currentProducts={currentProducts}
