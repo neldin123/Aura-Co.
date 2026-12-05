@@ -14,16 +14,12 @@ const initialState = {
 
 function reducer(state, action) {
   switch (action.type) {
-    case "apparel":
-      return { ...initialState, category: action.payload };
-    case "accessories":
-      return { ...initialState, category: action.payload };
-    case "footwear":
-      return { ...initialState, category: action.payload };
-    case "perfumes":
-      return { ...initialState, category: action.payload };
-    case "under 500$":
-      return { ...initialState, price: action.payload };
+    case "filter":
+      return { ...state, [action.payload.key]: action.payload.value };
+    case "reset":
+      return initialState;
+    default:
+      return state;
   }
 }
 
@@ -35,11 +31,7 @@ const Products = () => {
       ? JSON.parse(localStorage.getItem("products"))
       : [];
   });
-  // const [filter, setFilter] = useState(() => {
-  //   return localStorage.getItem("filter") !== null
-  //     ? JSON.parse(localStorage.getItem("filter"))
-  //     : { category: "all", price: "all", rating: "all", sort: "featured" };
-  // });
+
   const [state, dispatch] = useReducer(reducer, initialState);
   const numOfPages = Math.ceil(products.length / itemsPerPage);
   const start = (pageNumber - 1) * itemsPerPage + 1;

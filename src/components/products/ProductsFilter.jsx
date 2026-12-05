@@ -7,7 +7,7 @@ const ProductsFilter = () => {
             name="categories"
             className="bg-white dark:bg-slate-900 py-2 rounded-lg"
           >
-            <option value="all" onSelect={() => }>All</option>
+            <option value="all">All</option>
             <option value="apparel">Apparel</option>
             <option value="accessories">Accessories</option>
             <option value="footwear">Footwear</option>
