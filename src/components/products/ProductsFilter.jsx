@@ -4,7 +4,7 @@ const ProductsFilter = () => {
       <div className="flex justify-between max-md:flex-col gap-3">
         <div className="flex gap-3 items-center flex-wrap">
           <select
-            name="categories"
+            name="category"
             className="bg-white dark:bg-slate-900 py-2 rounded-lg"
           >
             <option value="all">All</option>
@@ -17,20 +17,18 @@ const ProductsFilter = () => {
             name="price"
             className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg"
           >
-            <option value="all prices">All prices</option>
-            <option value="under 500$">under 500$</option>
-            <option value="between 500$ and 1500$">
-              between 500$ and 1500$
-            </option>
-            <option value="over 1500$">over 1500$</option>
+            <option value="all">All prices</option>
+            <option value="0-500">under 500$</option>
+            <option value="500-1500">between 500$ and 1500$</option>
+            <option value="1500-Infinity">over 1500$</option>
           </select>
           <select
             name="rating"
             className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg"
           >
             <option value="all">All</option>
-            <option value="above 4">Above 4</option>
-            <option value="above 3">Above 3</option>
+            <option value="4">Above 4</option>
+            <option value="3">Above 3</option>
           </select>
         </div>
         <div className="flex gap-3 items-center justify-end">

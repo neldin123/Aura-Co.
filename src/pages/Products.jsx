@@ -33,6 +33,32 @@ const Products = () => {
   });
 
   const [state, dispatch] = useReducer(reducer, initialState);
+
+  const [minPrice, maxPrice] =
+    state.price === "all" ? [0, Infinity] : state.price.split("-").map(Number);
+
+  const filteredProducts = products.filter((product) => {
+    return (
+      (state.category === "all" || product.category === state.category) &&
+      (state.rating === "all" || product.rating >= Number(state.rating)) &&
+      product.price >= minPrice &&
+      product.price <= maxPrice
+    );
+  });
+
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    switch (state.sort) {
+      case "price-acs":
+        return a.price - b.price;
+      case "price-desc":
+        return b.price - a.price;
+      case "rating":
+        return b.rating - a.rating;
+      default:
+        return 0;
+    }
+  });
+
   const numOfPages = Math.ceil(products.length / itemsPerPage);
   const start = (pageNumber - 1) * itemsPerPage + 1;
   const end = Math.min(itemsPerPage * pageNumber, products.length);
