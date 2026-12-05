@@ -1,11 +1,19 @@
-const ProductsFilter = () => {
+import { GrPowerReset } from "react-icons/gr";
+const ProductsFilter = ({ handleFilter, filter }) => {
   return (
     <div className="bg-indigo-50 dark:bg-slate-950 my-8 p-4 rounded-xl">
       <div className="flex justify-between max-md:flex-col gap-3">
         <div className="flex gap-3 items-center flex-wrap">
           <select
             name="category"
-            className="bg-white dark:bg-slate-900 py-2 rounded-lg"
+            className="bg-white dark:bg-slate-900 py-2 rounded-lg cursor-pointer"
+            value={filter.category}
+            onChange={(e) =>
+              handleFilter({
+                type: "filter",
+                payload: { key: e.target.name, value: e.target.value },
+              })
+            }
           >
             <option value="all">All</option>
             <option value="apparel">Apparel</option>
@@ -15,7 +23,14 @@ const ProductsFilter = () => {
           </select>
           <select
             name="price"
-            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg"
+            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg cursor-pointer"
+            value={filter.price}
+            onChange={(e) =>
+              handleFilter({
+                type: "filter",
+                payload: { key: e.target.name, value: e.target.value },
+              })
+            }
           >
             <option value="all">All prices</option>
             <option value="0-500">under 500$</option>
@@ -24,7 +39,14 @@ const ProductsFilter = () => {
           </select>
           <select
             name="rating"
-            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg"
+            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg cursor-pointer"
+            value={filter.rating}
+            onChange={(e) =>
+              handleFilter({
+                type: "filter",
+                payload: { key: e.target.name, value: e.target.value },
+              })
+            }
           >
             <option value="all">All</option>
             <option value="4">Above 4</option>
@@ -35,13 +57,26 @@ const ProductsFilter = () => {
           <span>Sort by:</span>
           <select
             name="sort"
-            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg"
+            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg cursor-pointer"
+            value={filter.sort}
+            onChange={(e) =>
+              handleFilter({
+                type: "filter",
+                payload: { key: e.target.name, value: e.target.value },
+              })
+            }
           >
             <option value="featured">Featured</option>
-            <option value="price: low to high">price: low to high</option>
-            <option value="price: high to low">price: high to low</option>
-            <option value="highest rating">highest rating</option>
+            <option value="price-asc">price: low to high</option>
+            <option value="price-desc">price: high to low</option>
+            <option value="rating">highest rating</option>
           </select>
+          <button
+            className="bg-white dark:bg-slate-900 px-3 py-2.5 rounded-lg cursor-pointer"
+            onClick={() => handleFilter({ type: "reset" })}
+          >
+            <GrPowerReset />
+          </button>
         </div>
       </div>
     </div>

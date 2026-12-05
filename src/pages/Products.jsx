@@ -60,8 +60,8 @@ const Products = () => {
   });
 
   const numOfPages = Math.ceil(sortedProducts.length / itemsPerPage);
-  const startIndex = (pageNumber - 1) * itemsPerPage + 1;
-  const start = sortedProducts.length ? (pageNumber - 1) * itemsPerPage + 1 : 0;
+  const startIndex = (pageNumber - 1) * itemsPerPage;
+  const start = sortedProducts.length ? startIndex + 1 : 0;
   const end = Math.min(itemsPerPage * pageNumber, sortedProducts.length);
   const currentProducts = sortedProducts.slice(startIndex, end);
 
@@ -109,7 +109,7 @@ const Products = () => {
             total={sortedProducts.length}
             isLoading={isLoading}
           />
-          <ProductsFilter dispatch={handleFilter} filter={state} />
+          <ProductsFilter handleFilter={handleFilter} filter={state} />
           <ProductsShow
             isLoading={isLoading}
             currentProducts={currentProducts}
