@@ -6,7 +6,7 @@ const ProductsFilter = ({ handleFilter, filter }) => {
         <div className="flex gap-3 items-center flex-wrap">
           <select
             name="category"
-            className="bg-white dark:bg-slate-900 py-2 rounded-lg cursor-pointer"
+            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg cursor-pointer"
             value={filter.category}
             onChange={(e) =>
               handleFilter({
@@ -74,6 +74,9 @@ const ProductsFilter = ({ handleFilter, filter }) => {
           <button
             className="bg-white dark:bg-slate-900 px-3 py-2.5 rounded-lg cursor-pointer"
             onClick={() => handleFilter({ type: "reset" })}
+            type="button"
+            aria-label="Reset filters"
+            title="Reset filters"
           >
             <GrPowerReset />
           </button>

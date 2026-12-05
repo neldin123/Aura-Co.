@@ -3,6 +3,7 @@ import ProductsFilter from "../components/products/ProductsFilter";
 import ProductsShow from "../components/products/ProductShow";
 import ProductsFooter from "../components/products/ProductsFooter";
 import { useEffect, useReducer, useState } from "react";
+import NoProductsFound from "../components/products/NoProductsFound";
 
 const itemsPerPage = 12;
 const initialState = {
@@ -99,6 +100,7 @@ const Products = () => {
     dispatch(action);
     setPageNumber(1);
   };
+  const isEmpty = !isLoading && currentProducts.length === 0;
   return (
     <>
       <main className="w-full bg-white dark:bg-slate-900 dark:text-slate-50 text-slate-900 transition-all duration-300">
@@ -110,15 +112,21 @@ const Products = () => {
             isLoading={isLoading}
           />
           <ProductsFilter handleFilter={handleFilter} filter={state} />
-          <ProductsShow
-            isLoading={isLoading}
-            currentProducts={currentProducts}
-          />
-          <ProductsFooter
-            pageNumber={pageNumber}
-            handleProductsPages={handleProductsPages}
-            numOfPages={numOfPages}
-          />
+          {isEmpty ? (
+            <NoProductsFound reset={() => dispatch({ type: "reset" })} />
+          ) : (
+            <ProductsShow
+              isLoading={isLoading}
+              currentProducts={currentProducts}
+            />
+          )}
+          {!isEmpty && (
+            <ProductsFooter
+              pageNumber={pageNumber}
+              handleProductsPages={handleProductsPages}
+              numOfPages={numOfPages}
+            />
+          )}
         </div>
       </main>
     </>
