@@ -63,6 +63,7 @@ const Products = () => {
   const start = (pageNumber - 1) * itemsPerPage + 1;
   const end = Math.min(itemsPerPage * pageNumber, sortedProducts.length);
   const currentProducts = sortedProducts.slice(start - 1, end);
+
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -79,7 +80,9 @@ const Products = () => {
     };
     fetchProducts();
   }, []);
+
   console.log(products);
+
   const handleProductsPages = (value) => {
     setIsLoading(true);
     if (value === 1) {
@@ -91,6 +94,10 @@ const Products = () => {
       setIsLoading(false);
     }, 2000);
   };
+  const handleFilter = (action) => {
+    dispatch(action);
+    setPageNumber(1);
+  };
   return (
     <>
       <main className="w-full bg-white dark:bg-slate-900 dark:text-slate-50 text-slate-900 transition-all duration-300">
@@ -98,10 +105,10 @@ const Products = () => {
           <ProductsHeader
             start={start}
             end={end}
-            total={products.length}
+            total={sortedProducts.length}
             isLoading={isLoading}
           />
-          <ProductsFilter dispatch={dispatch} />
+          <ProductsFilter dispatch={handleFilter} filter={state} />
           <ProductsShow
             isLoading={isLoading}
             currentProducts={currentProducts}
