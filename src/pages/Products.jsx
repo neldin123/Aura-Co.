@@ -48,7 +48,7 @@ const Products = () => {
 
   const sortedProducts = [...filteredProducts].sort((a, b) => {
     switch (state.sort) {
-      case "price-acs":
+      case "price-asc":
         return a.price - b.price;
       case "price-desc":
         return b.price - a.price;
@@ -59,10 +59,10 @@ const Products = () => {
     }
   });
 
-  const numOfPages = Math.ceil(products.length / itemsPerPage);
+  const numOfPages = Math.ceil(sortedProducts.length / itemsPerPage);
   const start = (pageNumber - 1) * itemsPerPage + 1;
-  const end = Math.min(itemsPerPage * pageNumber, products.length);
-  const currentProducts = products.slice(start - 1, end);
+  const end = Math.min(itemsPerPage * pageNumber, sortedProducts.length);
+  const currentProducts = sortedProducts.slice(start - 1, end);
   useEffect(() => {
     const fetchProducts = async () => {
       try {
