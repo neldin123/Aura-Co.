@@ -60,9 +60,10 @@ const Products = () => {
   });
 
   const numOfPages = Math.ceil(sortedProducts.length / itemsPerPage);
-  const start = (pageNumber - 1) * itemsPerPage + 1;
+  const startIndex = (pageNumber - 1) * itemsPerPage + 1;
+  const start = sortedProducts.length ? (pageNumber - 1) * itemsPerPage + 1 : 0;
   const end = Math.min(itemsPerPage * pageNumber, sortedProducts.length);
-  const currentProducts = sortedProducts.slice(start - 1, end);
+  const currentProducts = sortedProducts.slice(startIndex, end);
 
   useEffect(() => {
     const fetchProducts = async () => {
