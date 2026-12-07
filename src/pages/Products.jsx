@@ -24,6 +24,15 @@ function reducer(state, action) {
   }
 }
 
+function defaultFilter(initialState) {
+  try {
+    const saved = localStorage.getItem("filter");
+    return saved ? { ...initialState, ...JSON.parse(saved) } : initialState;
+  } catch {
+    return initialState;
+  }
+}
+
 const Products = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [pageNumber, setPageNumber] = useState(1);
@@ -33,7 +42,7 @@ const Products = () => {
       : [];
   });
 
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(reducer, initialState, defaultFilter);
 
   const [minPrice, maxPrice] =
     state.price === "all" ? [0, Infinity] : state.price.split("-").map(Number);
@@ -101,6 +110,10 @@ const Products = () => {
     setPageNumber(1);
   };
   const isEmpty = !isLoading && currentProducts.length === 0;
+
+  useEffect(() => {
+    localStorage.setItem("filter", JSON.stringify(state));
+  }, [state]);
   return (
     <>
       <main className="w-full bg-white dark:bg-slate-900 dark:text-slate-50 text-slate-900 transition-all duration-300">
