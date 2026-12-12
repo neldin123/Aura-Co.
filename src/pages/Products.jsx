@@ -80,7 +80,7 @@ const Products = () => {
       try {
         const response = await fetch("/products.json");
         const data = await response.json();
-        await new Promise((resolve) => setTimeout(resolve, 3000));
+        // await new Promise((resolve) => setTimeout(resolve, 3000));
         setProducts(data);
         localStorage.setItem("products", JSON.stringify(data));
       } catch (error) {
@@ -95,15 +95,11 @@ const Products = () => {
   console.log(products);
 
   const handleProductsPages = (value) => {
-    setIsLoading(true);
     if (value === 1) {
       setPageNumber((prev) => (prev < numOfPages ? prev + 1 : prev));
     } else if (value === -1) {
       setPageNumber((prev) => (prev > 1 ? prev - 1 : prev));
     }
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
   };
   const handleFilter = (action) => {
     dispatch(action);
