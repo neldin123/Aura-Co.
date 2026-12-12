@@ -1,5 +1,4 @@
 import { useReducer } from "react";
-import { CartContext } from "./CartContext";
 
 function cartReducer(state, action) {
   switch (action.type) {
