@@ -23,6 +23,20 @@ function cartReducer(state, action) {
           : product;
       });
     }
+    case "decrease": {
+      return state
+        .map((product) => {
+          return product.id === action.payload
+            ? {
+                ...product,
+                quantity: product.quantity - 1,
+              }
+            : product;
+        })
+        .filter((product) => {
+          return product.quantity > 0;
+        });
+    }
   }
 }
 export const CartProvider = ({ children }) => {
