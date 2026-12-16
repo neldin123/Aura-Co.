@@ -37,6 +37,13 @@ function cartReducer(state, action) {
           return product.quantity > 0;
         });
     }
+    case "remove": {
+      return state.filter((product) => {
+        return product.id !== action.payload;
+      });
+    }
+    default:
+      return state;
   }
 }
 export const CartProvider = ({ children }) => {
