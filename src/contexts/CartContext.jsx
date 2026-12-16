@@ -1,4 +1,5 @@
 import { useReducer } from "react";
+import { CartContext } from "./CartContext";
 
 function cartReducer(state, action) {
   switch (action.type) {
@@ -16,5 +17,9 @@ function cartReducer(state, action) {
 }
 export const CartProvider = ({ children }) => {
   const [cart, dispatch] = useReducer(cartReducer, []);
-  return;
+  return (
+    <CartContext.Provider value={{ cart, dispatch }}>
+      {children}
+    </CartContext.Provider>
+  );
 };
