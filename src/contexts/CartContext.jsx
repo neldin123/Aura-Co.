@@ -13,6 +13,16 @@ function cartReducer(state, action) {
         });
       } else return [...state, { ...action.payload, quantity: 1 }];
     }
+    case "increase": {
+      return state.map((product) => {
+        return product.id === action.payload
+          ? {
+              ...product,
+              quantity: product.quantity + 1,
+            }
+          : product;
+      });
+    }
   }
 }
 export const CartProvider = ({ children }) => {
