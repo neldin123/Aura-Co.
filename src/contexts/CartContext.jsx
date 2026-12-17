@@ -48,8 +48,23 @@ function cartReducer(state, action) {
 }
 export const CartProvider = ({ children }) => {
   const [cart, dispatch] = useReducer(cartReducer, []);
+  const addToCart = (product) => {
+    dispatch({ type: "add", payload: product });
+  };
+  const increase = (id) => {
+    dispatch({ type: "increase", payload: id });
+  };
+  const decrease = (id) => {
+    dispatch({ type: "decrease", payload: id });
+  };
+  const removeFromCart = (id) => {
+    dispatch({ type: "remove", payload: id });
+  };
+  console.log(cart);
   return (
-    <CartContext.Provider value={{ cart, dispatch }}>
+    <CartContext.Provider
+      value={{ cart, addToCart, increase, decrease, removeFromCart }}
+    >
       {children}
     </CartContext.Provider>
   );
