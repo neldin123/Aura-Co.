@@ -3,9 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 
 // React-Icons Imports
 import { GoSearch } from "react-icons/go";
-import { IoMdHeartEmpty } from "react-icons/io";
 import { MdShoppingBag } from "react-icons/md";
-import { IoPersonSharp } from "react-icons/io5";
 import { LuSun } from "react-icons/lu";
 import { FaMoon } from "react-icons/fa";
 
