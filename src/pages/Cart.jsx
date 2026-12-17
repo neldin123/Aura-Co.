@@ -1,9 +1,9 @@
-import React from 'react'
-
 const Cart = () => {
-  return (
-    <div>Cart</div>
-  )
-}
+  return <section className="">
+    <div>
 
-export default Cart
+    </div>
+  </section>;
+};
+
+export default Cart;
