@@ -10,7 +10,7 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <CartProvider>
       <BrowserRouter>
-        <Toaster />
+        <Toaster position="bottom-left" />
         <App />
       </BrowserRouter>
     </CartProvider>

@@ -1,7 +1,7 @@
 import { IoIosStar } from "react-icons/io";
 import { IoIosStarOutline } from "react-icons/io";
 import { useCart } from "../../hooks/useCart";
-
+import toast from "react-hot-toast";
 
 const ProductCard = ({ id, name, price, image_url, category, rating }) => {
   const showRating = () => {
@@ -14,9 +14,9 @@ const ProductCard = ({ id, name, price, image_url, category, rating }) => {
     );
   };
   const { addToCart } = useCart();
-  function handleAddToCart(id) {
-    addToCart(id);
-    
+  function handleAddToCart() {
+    addToCart({ id, name, price, image_url, category, rating });
+    toast.success("Added Successfully");
   }
   return (
     <div className="p-4 h-full bg-slate-50 dark:bg-slate-800 rounded-xl flex flex-col group transition-all duration-300">
@@ -41,6 +41,7 @@ const ProductCard = ({ id, name, price, image_url, category, rating }) => {
         <button
           aria-label="add to cart"
           className="px-4 py-2 bg-indigo-100 rounded-xl flex items-center gap-2 capitalize hover:text-white hover:bg-indigo-700 dark:text-slate-800 transition-all duration-300 cursor-pointer"
+          onClick={handleAddToCart}
         >
           add
         </button>
