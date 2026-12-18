@@ -80,7 +80,6 @@ const Products = () => {
       try {
         const response = await fetch("/products.json");
         const data = await response.json();
-        // await new Promise((resolve) => setTimeout(resolve, 3000));
         setProducts(data);
         localStorage.setItem("products", JSON.stringify(data));
       } catch (error) {
