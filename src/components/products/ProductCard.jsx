@@ -1,7 +1,9 @@
 import { IoIosStar } from "react-icons/io";
 import { IoIosStarOutline } from "react-icons/io";
+import { useCart } from "../../hooks/useCart";
 
-const ProductCard = ({ name, price, image_url, category, rating }) => {
+
+const ProductCard = ({ id, name, price, image_url, category, rating }) => {
   const showRating = () => {
     return Array.from({ length: 5 }).map((_, i) =>
       i < rating ? (
@@ -11,6 +13,11 @@ const ProductCard = ({ name, price, image_url, category, rating }) => {
       ),
     );
   };
+  const { addToCart } = useCart();
+  function handleAddToCart(id) {
+    addToCart(id);
+    
+  }
   return (
     <div className="p-4 h-full bg-slate-50 dark:bg-slate-800 rounded-xl flex flex-col group transition-all duration-300">
       <div className="relative overflow-hidden rounded-xl w-full shrink-0 aspect-3/4 max-md:aspect-square">

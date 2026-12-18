@@ -12,6 +12,7 @@ const ProductsShow = ({ isLoading, currentProducts }) => {
         : currentProducts.map((product) => (
             <ProductCard
               key={product.id}
+              id={product.id}
               name={product.name}
               category={product.category}
               image_url={product.image}
