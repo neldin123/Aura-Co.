@@ -91,8 +91,6 @@ const Products = () => {
     fetchProducts();
   }, []);
 
-  console.log(products);
-
   const handleProductsPages = (value) => {
     if (value === 1) {
       setPageNumber((prev) => (prev < numOfPages ? prev + 1 : prev));
