@@ -60,10 +60,22 @@ export const CartProvider = ({ children }) => {
   const removeFromCart = (id) => {
     dispatch({ type: "remove", payload: id });
   };
-  console.log(cart);
+  const totalPrice = cart.reduce(
+    (sum, curr) => sum + curr.price * curr.quantity,
+    0,
+  );
+  const totalItems = cart.reduce((sum, curr) => sum + curr.quantity, 0);
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, increase, decrease, removeFromCart }}
+      value={{
+        cart,
+        addToCart,
+        increase,
+        decrease,
+        removeFromCart,
+        totalItems,
+        totalPrice,
+      }}
     >
       {children}
     </CartContext.Provider>
