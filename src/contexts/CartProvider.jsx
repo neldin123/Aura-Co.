@@ -1,4 +1,4 @@
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import { CartContext } from "./CartContext";
 
 function cartReducer(state, action) {
@@ -47,7 +47,17 @@ function cartReducer(state, action) {
   }
 }
 export const CartProvider = ({ children }) => {
-  const [cart, dispatch] = useReducer(cartReducer, []);
+  const [cart, dispatch] = useReducer(cartReducer, [], () => {
+    try {
+      const localCart = localStorage.getItem("cart");
+      return localCart !== null ? JSON.parse(localCart) : [];
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
   const addToCart = (product) => {
     dispatch({ type: "add", payload: product });
   };
@@ -64,6 +74,7 @@ export const CartProvider = ({ children }) => {
     (sum, curr) => sum + curr.price * curr.quantity,
     0,
   );
+
   const totalItems = cart.reduce((sum, curr) => sum + curr.quantity, 0);
   return (
     <CartContext.Provider

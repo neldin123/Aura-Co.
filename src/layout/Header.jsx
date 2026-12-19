@@ -6,9 +6,13 @@ import { GoSearch } from "react-icons/go";
 import { MdShoppingBag } from "react-icons/md";
 import { LuSun } from "react-icons/lu";
 import { FaMoon } from "react-icons/fa";
+import clsx from "clsx";
+import { useCart } from "../hooks/useCart";
 
 const Header = ({ isDark, toggleTheme }) => {
   const [scrolled, setScrolled] = useState(false);
+
+  const { totalItems } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -69,8 +73,13 @@ const Header = ({ isDark, toggleTheme }) => {
           <div className="flex items-center justify-between gap-8">
             <Link className="relative" to={"/cart"} aria-label="cart">
               <MdShoppingBag size={25} className="dark:text-slate-200" />
-              <span className="absolute hidden py-px px-1 rounded-full bg-indigo-600 -top-2 -right-2.5 text-sm flex items-center justify-center text-white">
-                1
+              <span
+                className={clsx(
+                  "absolute py-px px-1 rounded-full bg-indigo-600 -top-2 -right-2.5 text-sm items-center justify-center text-white",
+                  totalItems === 0 ? "hidden" : "flex",
+                )}
+              >
+                {totalItems}
               </span>
             </Link>
             <button
