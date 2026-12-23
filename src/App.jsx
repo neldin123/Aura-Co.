@@ -6,8 +6,7 @@ import { useEffect, useState } from "react";
 import Footer from "./layout/Footer";
 import ScrolltoHash from "./components/logic/ScrolltoHash";
 import Products from "./pages/Products";
-import Cart from "./pages/Cart";
-import Checkout from "./pages/Checkout";
+import CartAndCheckout from "./pages/CartAndCheckout";
 
 const App = () => {
   const [isDark, setIsDark] = useState(() => {
@@ -32,8 +31,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/cartandcheckout" element={<CartAndCheckout />} />
       </Routes>
       <Footer />
     </>

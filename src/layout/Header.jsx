@@ -76,7 +76,7 @@ const Header = ({ isDark, toggleTheme }) => {
               <span
                 className={clsx(
                   "absolute py-px px-1 rounded-full bg-indigo-600 -top-2 -right-2.5 text-sm items-center justify-center text-white",
-                  totalItems > 0 ? "hidden" : "flex",
+                  totalItems > 0 ? "flex" : "hidden",
                 )}
               >
                 {totalItems}
