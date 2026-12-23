@@ -1,9 +1,10 @@
-
-
 const CartCard = () => {
   return (
-    <div>CartCard</div>
-  )
-}
+    <div className="rounded-xl">
+      <div></div>
+      <div></div>
+    </div>
+  );
+};
 
-export default CartCard
+export default CartCard;
