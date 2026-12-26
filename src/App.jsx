@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import Footer from "./layout/Footer";
 import ScrolltoHash from "./components/logic/ScrolltoHash";
 import Products from "./pages/Products";
-import CartAndCheckout from "./pages/CartAndCheckout";
 import CheckoutPage from "./pages/CheckoutPage";
 
 const App = () => {
