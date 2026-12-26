@@ -7,6 +7,7 @@ import Footer from "./layout/Footer";
 import ScrolltoHash from "./components/logic/ScrolltoHash";
 import Products from "./pages/Products";
 import CartAndCheckout from "./pages/CartAndCheckout";
+import CheckoutPage from "./pages/CheckoutPage";
 
 const App = () => {
   const [isDark, setIsDark] = useState(() => {
@@ -31,7 +32,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
-        <Route path="/cartandcheckout" element={<CartAndCheckout />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
       </Routes>
       <Footer />
     </>
