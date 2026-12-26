@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
 // React-Icons Imports
-import { GoSearch } from "react-icons/go";
 import { MdShoppingBag } from "react-icons/md";
 import { LuSun } from "react-icons/lu";
 import { FaMoon } from "react-icons/fa";
@@ -58,17 +57,6 @@ const Header = ({ isDark, toggleTheme }) => {
                 Products
               </NavLink>
             </nav>
-          </div>
-          <div className="max-xl:hidden">
-            <div className="relative">
-              <GoSearch className="absolute top-1/2 -translate-y-1/2 left-2 size-5 text-gray-400 dark:text-slate-400 z-10 pointer-events-none" />
-              <input
-                type="text"
-                className="bg-indigo-100/50 dark:bg-slate-800 rounded-xl px-5 py-1 pl-10 caret-indigo-700 dark:caret-indigo-400  outline-0 text-lg w-100 dark:text-slate-200 dark:placeholder:text-slate-400 dark:border dark:border-slate-700"
-                placeholder="Search Products..."
-                name="Search"
-              />
-            </div>
           </div>
           <div className="flex items-center justify-between gap-8">
             <Link
