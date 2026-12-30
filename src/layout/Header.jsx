@@ -59,11 +59,7 @@ const Header = ({ isDark, toggleTheme }) => {
             </nav>
           </div>
           <div className="flex items-center justify-between gap-8">
-            <Link
-              className="relative"
-              to={"/checkout"}
-              aria-label="cart"
-            >
+            <Link className="relative" to={"/cart"} aria-label="cart">
               <MdShoppingBag size={25} className="dark:text-slate-200" />
               <span
                 className={clsx(

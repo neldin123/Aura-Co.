@@ -57,6 +57,7 @@ export const CartProvider = ({ children }) => {
   });
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
+    console.log(cart);
   }, [cart]);
   const addToCart = (product) => {
     dispatch({ type: "add", payload: product });
