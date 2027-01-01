@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import CartCard from "../components/Cart/CartCard";
 import NoProductsInCard from "../components/Cart/NoProductsInCard";
 import { useCart } from "../hooks/useCart";
@@ -16,6 +17,7 @@ const isCartEmpty = (cart) => {
               category={product.category}
               image={product.image_url}
               quantity={product.quantity}
+              price={product.price}
             />
           );
         })}
@@ -40,20 +42,27 @@ const CartPage = () => {
             <h2 className="text-2xl border-b-2 border-white dark:border-[#122131] pb-6">
               Order Summary
             </h2>
-            <div>
-              <div>
+            <div className="border-b-2 border-white dark:border-[#122131]">
+              <div className="flex justify-between items-center my-4 font-bold">
                 <span>Subtotal</span>
                 <span>${totalPrice}.00</span>
               </div>
-              <div>
+              <div className="flex justify-between items-center my-4 font-bold">
                 <span>Taxes</span>
                 <span>15%</span>
               </div>
-              <div>
+              <div className="flex justify-between items-center my-4 font-bold">
                 <span>Shipping</span>
                 <span>free</span>
               </div>
             </div>
+            <div className="flex justify-between items-center mt-6 mb-10 font-bold text-2xl">
+              <span>Total</span>
+              <span>${totalPrice + totalPrice * tax}.00</span>
+            </div>
+            <button className="rounded-xl border-2 border-indigo-600 p-2 text-indigo-600 transition-colors duration-300 text-xl hover:bg-indigo-600 hover:text-slate-50 cursor-pointer">
+              <Link to={"/checkout"}>Go to Checkout</Link>
+            </button>
           </div>
         </div>
       </div>
