@@ -1,7 +1,30 @@
 import CartCard from "../components/Cart/CartCard";
+import NoProductsInCard from "../components/Cart/NoProductsInCard";
 import { useCart } from "../hooks/useCart";
 
 const tax = 0.15;
+const isCartEmpty = (cart) => {
+  if (cart.length !== 0) {
+    return (
+      <div className="lg:col-span-8 rounded-xl dark:bg-slate-800 bg-indigo-50 p-8 pb-0 overflow-hidden flex flex-col gap-8">
+        {cart.map((product) => {
+          return (
+            <CartCard
+              key={product.id}
+              id={product.id}
+              name={product.name}
+              category={product.category}
+              image={product.image_url}
+              quantity={product.quantity}
+            />
+          );
+        })}
+      </div>
+    );
+  } else {
+    return <NoProductsInCard />;
+  }
+};
 const CartPage = () => {
   const { cart, totalItems, totalPrice } = useCart();
   return (
@@ -12,20 +35,7 @@ const CartPage = () => {
           <p className="text-2xl">({totalItems} items)</p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-8 items-start">
-          <div className="lg:col-span-8 rounded-xl dark:bg-slate-800 bg-indigo-50 p-8 pb-0 overflow-hidden flex flex-col gap-8">
-            {cart.map((product) => {
-              return (
-                <CartCard
-                  key={product.id}
-                  id={product.id}
-                  name={product.name}
-                  category={product.category}
-                  image={product.image_url}
-                  quantity={product.quantity}
-                />
-              );
-            })}
-          </div>
+          {isCartEmpty(cart)}
           <div className="lg:col-span-4 rounded-xl dark:bg-slate-800 bg-indigo-50 p-8 overflow-hidden flex flex-col">
             <h2 className="text-2xl border-b-2 border-white dark:border-[#122131] pb-6">
               Order Summary
