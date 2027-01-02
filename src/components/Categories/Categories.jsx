@@ -31,7 +31,7 @@ const categories = [
 const Categories = () => {
   return (
     <section
-      className="w-full bg-white dark:bg-slate-900 dark:text-slate-50 text-slate-900 transition-all duration-300"
+      className="w-full bg-page dark:text-slate-50 text-slate-900 transition-all duration-300"
       id="categories"
     >
       <div className="max-w-7xl mx-auto container px-15 py-16 max-md:px-6">

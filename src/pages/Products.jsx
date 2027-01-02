@@ -109,7 +109,7 @@ const Products = () => {
   }, [state]);
   return (
     <>
-      <main className="w-full bg-white dark:bg-slate-900 dark:text-slate-50 text-slate-900 transition-all duration-300">
+      <main className="w-full bg-page dark:text-slate-50 text-slate-900 transition-all duration-300">
         <div className="max-w-7xl mx-auto container px-15 py-16 max-md:px-6">
           <ProductsHeader
             start={start}

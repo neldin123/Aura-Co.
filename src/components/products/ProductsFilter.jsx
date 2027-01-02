@@ -6,7 +6,7 @@ const ProductsFilter = ({ handleFilter, filter }) => {
         <div className="flex gap-3 items-center flex-wrap">
           <select
             name="category"
-            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg cursor-pointer"
+            className="bg-page px-4 py-2 rounded-lg cursor-pointer"
             value={filter.category}
             onChange={(e) =>
               handleFilter({
@@ -23,7 +23,7 @@ const ProductsFilter = ({ handleFilter, filter }) => {
           </select>
           <select
             name="price"
-            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg cursor-pointer"
+            className="bg-page px-4 py-2 rounded-lg cursor-pointer"
             value={filter.price}
             onChange={(e) =>
               handleFilter({
@@ -39,7 +39,7 @@ const ProductsFilter = ({ handleFilter, filter }) => {
           </select>
           <select
             name="rating"
-            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg cursor-pointer"
+            className="bg-page px-4 py-2 rounded-lg cursor-pointer"
             value={filter.rating}
             onChange={(e) =>
               handleFilter({
@@ -57,7 +57,7 @@ const ProductsFilter = ({ handleFilter, filter }) => {
           <span>Sort by:</span>
           <select
             name="sort"
-            className="bg-white dark:bg-slate-900 px-4 py-2 rounded-lg cursor-pointer"
+            className="bg-page px-4 py-2 rounded-lg cursor-pointer"
             value={filter.sort}
             onChange={(e) =>
               handleFilter({
@@ -72,7 +72,7 @@ const ProductsFilter = ({ handleFilter, filter }) => {
             <option value="rating">highest rating</option>
           </select>
           <button
-            className="bg-white dark:bg-slate-900 px-3 py-2.5 rounded-lg cursor-pointer"
+            className="bg-page px-3 py-2.5 rounded-lg cursor-pointer"
             onClick={() => handleFilter({ type: "reset" })}
             type="button"
             aria-label="Reset filters"

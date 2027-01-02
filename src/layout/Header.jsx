@@ -26,7 +26,7 @@ const Header = ({ isDark, toggleTheme }) => {
       ${
         scrolled
           ? "bg-white/70 dark:bg-slate-900/70 backdrop-blur-md shadow-lg shadow-indigo-700/10 dark:shadow-none"
-          : "bg-white dark:bg-slate-900 shadow-lg shadow-indigo-700/20 dark:shadow-none"
+          : "bg-page shadow-lg shadow-indigo-700/20 dark:shadow-none"
       }`}
     >
       <div className="container mx-auto max-w-7xl">

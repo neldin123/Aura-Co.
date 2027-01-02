@@ -21,7 +21,7 @@ const CartCard = ({ name, id, image, category, quantity, price }) => {
             </span>
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 w-fit px-4 flex gap-4 items-center border border-[#4645544d] text-xl rounded-xl">
+        <div className="bg-page w-fit px-4 flex gap-4 items-center border border-[#4645544d] text-xl rounded-xl">
           <button className="p-2 text-xl" onClick={() => decrease(id)}>
             -
           </button>
