@@ -3,7 +3,7 @@ import { useCart } from "../../hooks/useCart";
 const CartCard = ({ name, id, image, category, quantity, price }) => {
   const { increase, decrease } = useCart();
   return (
-    <div className="flex h-32 w-full gap-8 border-b-2 border-white dark:border-[#122131] pb-8 last:border-0">
+    <div className="flex h-32 w-full gap-8 border-b-2 border-line dark:border-[#122131] pb-8 last:border-0">
       <div className="flex justify-between flex-1 items-center">
         <div className="flex gap-4 items-center">
           <div className="h-24 w-24">
@@ -15,7 +15,7 @@ const CartCard = ({ name, id, image, category, quantity, price }) => {
           </div>
           <div className="flex flex-col">
             <span className="text-2xl">{name}</span>
-            <p className="text-gray-400">{category}</p>
+            <p className="text-muted">{category}</p>
             <span className="text-lg font-bold leading-8">
               ${price.toFixed(2)}
             </span>

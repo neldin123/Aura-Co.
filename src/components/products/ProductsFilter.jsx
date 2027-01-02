@@ -1,7 +1,7 @@
 import { GrPowerReset } from "react-icons/gr";
 const ProductsFilter = ({ handleFilter, filter }) => {
   return (
-    <div className="bg-indigo-50 dark:bg-slate-950 my-8 p-4 rounded-xl">
+    <div className="bg-surface-950 my-8 p-4 rounded-xl">
       <div className="flex justify-between max-md:flex-col gap-3">
         <div className="flex gap-3 items-center flex-wrap">
           <select

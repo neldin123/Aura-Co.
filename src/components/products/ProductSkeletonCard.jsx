@@ -25,7 +25,7 @@ const ProductCardSkeleton = () => {
         <Skeleton width="45%" height={14} />
       </div>
 
-      <div className="flex justify-between items-center pt-4 border-t border-[#e9edff] dark:border-[#122131]">
+      <div className="flex justify-between items-center pt-4 border-t border-line dark:border-[#122131]">
         <Skeleton width={70} height={28} />
         <Skeleton width={85} height={40} borderRadius={12} />
       </div>

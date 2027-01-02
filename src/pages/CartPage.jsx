@@ -39,10 +39,10 @@ const CartPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-8 items-start">
           {isCartEmpty(cart)}
           <div className="lg:col-span-4 rounded-xl dark:bg-slate-800 bg-indigo-50 p-8 overflow-hidden flex flex-col">
-            <h2 className="text-2xl border-b-2 border-white dark:border-[#122131] pb-6">
+            <h2 className="text-2xl border-b-2 border-line dark:border-[#122131] pb-6">
               Order Summary
             </h2>
-            <div className="border-b-2 border-white dark:border-[#122131]">
+            <div className="border-b-2 border-line dark:border-[#122131]">
               <div className="flex justify-between items-center my-4 font-bold">
                 <span>Subtotal</span>
                 <span>${totalPrice}.00</span>

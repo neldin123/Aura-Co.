@@ -15,7 +15,7 @@ const Hero = () => {
           </p>
           <Link
             to={"/products"}
-            className="flex gap-4 bg-indigo-500 px-6 py-4 items-center my-2 hover:bg-indigo-600 text-white transition-all duration-300 rounded-xl group"
+            className="flex gap-4 bg-indigo-500 px-6 py-4 items-center my-2 hover:bg-accent text-on-accent transition-all duration-300 rounded-xl group"
           >
             Shop now
             <span className="group-hover:translate-x-1.5 transition-transform duration-300">
@@ -32,10 +32,8 @@ const Hero = () => {
             />
           </div>
           <div className="absolute -bottom-6 -left-10 max-w-60 rounded-2xl p-4 bg-white dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 shadow-xl shadow-indigo-900/10 dark:shadow-none  backdrop-blur-md">
-            <h3 className="font-semibold text-slate-900 dark:text-slate-50">
-              Complete Your Look
-            </h3>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <h3 className="font-semibold text-ink">Complete Your Look</h3>
+            <p className="mt-1 text-sm text-muted dark:text-slate-400">
               Apparel, accessories, footwear and perfumes, all in one place.
             </p>
           </div>

@@ -36,7 +36,7 @@ const Categories = () => {
     >
       <div className="max-w-7xl mx-auto container px-15 py-16 max-md:px-6">
         <div>
-          <span className="block text-indigo-700 dark:text-indigo-400 uppercase font-medium mb-2 text-sm tracking-widest">
+          <span className="block text-accent dark:text-indigo-400 uppercase font-medium mb-2 text-sm tracking-widest">
             Explore By Type
           </span>
           <div className="flex items-end justify-between mb-12 max-md:flex-col max-md:items-start max-md:gap-6">

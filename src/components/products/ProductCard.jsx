@@ -34,8 +34,8 @@ const ProductCard = ({ id, name, price, image_url, category, rating }) => {
       <p className="text-[14px] text-[#464555] capitalize dark:text-[#c7c4d7] mb-4">
         {category}
       </p>
-      <div className="flex justify-between items-center pt-4 border-t mt-auto border-[#e9edff] dark:border-[#122131]">
-        <p className="text-indigo-700 dark:text-indigo-400 font-bold text-[20px]">
+      <div className="flex justify-between items-center pt-4 border-t mt-auto border-line dark:border-[#122131]">
+        <p className="text-accent dark:text-indigo-400 font-bold text-[20px]">
           ${price}.00
         </p>
         <button

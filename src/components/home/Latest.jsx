@@ -1,6 +1,5 @@
 import ProductCard from "../products/ProductCard";
 
-
 const Products = [
   {
     id: 1,
@@ -41,7 +40,7 @@ const Latest = () => {
     <section className="w-full py-12 bg-indigo-50 overflow-hidden transition-colors duration-300 dark:bg-slate-950 dark:text-slate-50 text-slate-900">
       <div className="max-w-7xl mx-auto container px-15 py-16 max-md:px-6">
         <div>
-          <span className="block text-indigo-700 dark:text-indigo-400 uppercase font-medium mb-2 text-sm tracking-widest">
+          <span className="block text-accent dark:text-indigo-400 uppercase font-medium mb-2 text-sm tracking-widest">
             Handpicked Quality
           </span>
           <div className="flex items-end justify-between mb-12 max-md:flex-col max-md:items-start max-md:gap-6">

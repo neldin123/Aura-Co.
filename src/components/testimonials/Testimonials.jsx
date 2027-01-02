@@ -60,7 +60,7 @@ const Testimonials = () => {
     <section className="w-full py-12 bg-indigo-50 overflow-hidden transition-colors duration-300 dark:bg-slate-950 dark:text-slate-50 text-slate-900">
       <div className="max-w-7xl mx-auto container px-15 py-16 max-md:px-6">
         <div className="flex gap-2 flex-col items-center mb-12">
-          <span className="text-indigo-700 dark:text-indigo-400 uppercase font-medium text-sm tracking-widest">
+          <span className="text-accent dark:text-indigo-400 uppercase font-medium text-sm tracking-widest">
             Testimonials
           </span>
           <h2 className="text-4xl leading-10 font-semibold">

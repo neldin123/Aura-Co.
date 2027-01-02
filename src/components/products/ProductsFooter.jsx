@@ -6,7 +6,7 @@ const ProductsFooter = ({ pageNumber, handleProductsPages, numOfPages }) => {
       <button
         aria-label="move to next page"
         onClick={() => handleProductsPages(-1)}
-        className="p-3 text-2xl cursor-pointer text-slate-900 dark:text-slate-50 bg-slate-100 dark:bg-slate-950 text-center rounded-full disabled:opacity-50 disabled:cursor-default"
+        className="p-3 text-2xl cursor-pointer text-ink bg-slate-100 dark:bg-slate-950 text-center rounded-full disabled:opacity-50 disabled:cursor-default"
         disabled={pageNumber === 1}
       >
         <FaChevronLeft />
@@ -15,7 +15,7 @@ const ProductsFooter = ({ pageNumber, handleProductsPages, numOfPages }) => {
       <button
         aria-label="move to last page"
         onClick={() => handleProductsPages(1)}
-        className="p-3 text-2xl cursor-pointer text-slate-900 dark:text-slate-50 bg-slate-100 dark:bg-slate-950 text-center rounded-full disabled:opacity-50 disabled:cursor-default"
+        className="p-3 text-2xl cursor-pointer text-ink bg-slate-100 dark:bg-slate-950 text-center rounded-full disabled:opacity-50 disabled:cursor-default"
         disabled={pageNumber === numOfPages}
       >
         <FaChevronRight />
